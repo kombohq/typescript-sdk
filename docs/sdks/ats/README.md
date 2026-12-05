@@ -1932,7 +1932,8 @@ Uploads an attachment file for the specified candidate.
     "data": "SGkgdGhlcmUsIEtvbWJvIGlzIGN1cnJlbnRseSBoaXJpbmcgZW5naW5lZXJzIHRoYXQgbG92ZSB0byB3b3JrIG9uIGRldmVsb3BlciBwcm9kdWN0cy4=",
     "type": "CV",
     "content_type": "text/plain"
-  }
+  },
+  "remote_fields": {}
 }
 ```
 

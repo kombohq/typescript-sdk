@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -53,7 +52,8 @@ import { Result } from "../types/fp.js";
  *     "data": "SGkgdGhlcmUsIEtvbWJvIGlzIGN1cnJlbnRseSBoaXJpbmcgZW5naW5lZXJzIHRoYXQgbG92ZSB0byB3b3JrIG9uIGRldmVsb3BlciBwcm9kdWN0cy4=",
  *     "type": "CV",
  *     "content_type": "text/plain"
- *   }
+ *   },
+ *   "remote_fields": {}
  * }
  * ```
  */
@@ -122,9 +122,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/ats/candidates/{candidate_id}/attachments")(
+  const pathResult = encodePath(
+    "/ats/candidates/{candidate_id}/attachments",
     pathParams,
   );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
