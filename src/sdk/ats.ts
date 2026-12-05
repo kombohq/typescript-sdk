@@ -438,7 +438,8 @@ export class Ats extends ClientSDK {
    *     "data": "SGkgdGhlcmUsIEtvbWJvIGlzIGN1cnJlbnRseSBoaXJpbmcgZW5naW5lZXJzIHRoYXQgbG92ZSB0byB3b3JrIG9uIGRldmVsb3BlciBwcm9kdWN0cy4=",
    *     "type": "CV",
    *     "content_type": "text/plain"
-   *   }
+   *   },
+   *   "remote_fields": {}
    * }
    * ```
    */
