@@ -14,6 +14,7 @@ import { atsGetApplicationAttachments } from "../funcs/atsGetApplicationAttachme
 import { atsGetApplications } from "../funcs/atsGetApplications.js";
 import { atsGetApplicationStages } from "../funcs/atsGetApplicationStages.js";
 import { atsGetAtsAttachments } from "../funcs/atsGetAtsAttachments.js";
+import { atsGetAtsPools } from "../funcs/atsGetAtsPools.js";
 import { atsGetAtsScorecards } from "../funcs/atsGetAtsScorecards.js";
 import { atsGetCandidateAttachments } from "../funcs/atsGetCandidateAttachments.js";
 import { atsGetCandidates } from "../funcs/atsGetCandidates.js";
@@ -438,7 +439,8 @@ export class Ats extends ClientSDK {
    *     "data": "SGkgdGhlcmUsIEtvbWJvIGlzIGN1cnJlbnRseSBoaXJpbmcgZW5naW5lZXJzIHRoYXQgbG92ZSB0byB3b3JrIG9uIGRldmVsb3BlciBwcm9kdWN0cy4=",
    *     "type": "CV",
    *     "content_type": "text/plain"
-   *   }
+   *   },
+   *   "remote_fields": {}
    * }
    * ```
    */
@@ -891,6 +893,27 @@ export class Ats extends ClientSDK {
     PageIterator<operations.GetAtsAttachmentsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(atsGetAtsAttachments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get candidate pools
+   *
+   * @remarks
+   * Retrieve all candidate pools.
+   *
+   * Get all candidate pools available in the system.
+   *
+   * Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
+   */
+  async getAtsPools(
+    request?: operations.GetAtsPoolsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<PageIterator<operations.GetAtsPoolsResponse, { cursor: string }>> {
+    return unwrapResultIterator(atsGetAtsPools(
       this,
       request,
       options,
