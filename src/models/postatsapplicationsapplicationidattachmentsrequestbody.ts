@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 
 /**
@@ -94,6 +95,16 @@ export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle = {
 };
 
 /**
+ * Fields specific to AFAS.
+ */
+export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas = {
+  /**
+   * Additional fields that we will pass through to the AFAS `KnSubject` `Fields` object. `StId` is set per connection and cannot be passed here.
+   */
+  fields?: { [k: string]: any } | undefined;
+};
+
+/**
  * Headers we will pass with `POST` requests to Greenhouse.
  */
 export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders =
@@ -138,6 +149,12 @@ export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields =
       | PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle
       | undefined;
     /**
+     * Fields specific to AFAS.
+     */
+    afas?:
+      | PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas
+      | undefined;
+    /**
      * Fields specific to Greenhouse.
      */
     greenhouse?:
@@ -162,7 +179,9 @@ export type PostAtsApplicationsApplicationIdAttachmentsRequestBody = {
 export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyType$outboundSchema:
   z.ZodNativeEnum<
     typeof PostAtsApplicationsApplicationIdAttachmentsRequestBodyType
-  > = z.nativeEnum(PostAtsApplicationsApplicationIdAttachmentsRequestBodyType);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostAtsApplicationsApplicationIdAttachmentsRequestBodyType)
+  );
 
 /** @internal */
 export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment$Outbound =
@@ -180,14 +199,16 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment$ou
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment
-  > = z.object({
-    name: z.string(),
-    content_type: z.string().optional(),
-    data_url: z.string().optional(),
-    data: z.string().optional(),
-    type:
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyType$outboundSchema,
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: z.string(),
+      content_type: z.string().optional(),
+      data_url: z.string().optional(),
+      data: z.string().optional(),
+      type:
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyType$outboundSchema,
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyAttachmentToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment:
@@ -203,8 +224,10 @@ export function postAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment
 export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory$outboundSchema:
   z.ZodNativeEnum<
     typeof PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory
-  > = z.nativeEnum(
-    PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory,
+    )
   );
 
 /** @internal */
@@ -220,12 +243,14 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$outbou
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle
-  > = z.object({
-    override_document_category:
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory$outboundSchema
-        .optional(),
-    multi_post_to_all_current_applications: z.boolean().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      override_document_category:
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyOverrideDocumentCategory$outboundSchema
+          .optional(),
+      multi_post_to_all_current_applications: z.boolean().optional(),
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyOracleToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyOracle:
@@ -234,6 +259,38 @@ export function postAtsApplicationsApplicationIdAttachmentsRequestBodyOracleToJS
   return JSON.stringify(
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$outboundSchema
       .parse(postAtsApplicationsApplicationIdAttachmentsRequestBodyOracle),
+  );
+}
+
+/** @internal */
+export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$Outbound =
+  {
+    Fields?: { [k: string]: any } | undefined;
+  };
+
+/** @internal */
+export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$outboundSchema:
+  z.ZodType<
+    PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$Outbound,
+    z.ZodTypeDef,
+    PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fields: z.record(z.any()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        fields: "Fields",
+      });
+    })
+  );
+
+export function postAtsApplicationsApplicationIdAttachmentsRequestBodyAfasToJSON(
+  postAtsApplicationsApplicationIdAttachmentsRequestBodyAfas:
+    PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas,
+): string {
+  return JSON.stringify(
+    PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$outboundSchema
+      .parse(postAtsApplicationsApplicationIdAttachmentsRequestBodyAfas),
   );
 }
 
@@ -249,13 +306,15 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders$o
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders
-  > = z.object({
-    on_behalf_of: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      on_behalf_of: "On-Behalf-Of",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      on_behalf_of: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        on_behalf_of: "On-Behalf-Of",
+      });
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeadersToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders:
@@ -281,11 +340,13 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse$ou
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse
-  > = z.object({
-    post_headers: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders$outboundSchema
-    ).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      post_headers: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyPostHeaders$outboundSchema
+      ).optional(),
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouseToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse:
@@ -309,9 +370,11 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable$outb
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable
-  > = z.object({
-    on_behalf_of_user_remote_id: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      on_behalf_of_user_remote_id: z.string().optional(),
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyWorkableToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable:
@@ -329,6 +392,9 @@ export type PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields$O
     oracle?:
       | PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$Outbound
       | undefined;
+    afas?:
+      | PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$Outbound
+      | undefined;
     greenhouse?:
       | PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse$Outbound
       | undefined;
@@ -343,17 +409,22 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields$
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields
-  > = z.object({
-    oracle: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$outboundSchema
-    ).optional(),
-    greenhouse: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse$outboundSchema
-    ).optional(),
-    workable: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable$outboundSchema
-    ).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      oracle: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyOracle$outboundSchema
+      ).optional(),
+      afas: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyAfas$outboundSchema
+      ).optional(),
+      greenhouse: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyGreenhouse$outboundSchema
+      ).optional(),
+      workable: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyWorkable$outboundSchema
+      ).optional(),
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFieldsToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields:
@@ -382,14 +453,16 @@ export const PostAtsApplicationsApplicationIdAttachmentsRequestBody$outboundSche
     PostAtsApplicationsApplicationIdAttachmentsRequestBody$Outbound,
     z.ZodTypeDef,
     PostAtsApplicationsApplicationIdAttachmentsRequestBody
-  > = z.object({
-    attachment: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment$outboundSchema
-    ),
-    remote_fields: z.lazy(() =>
-      PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields$outboundSchema
-    ).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      attachment: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyAttachment$outboundSchema
+      ),
+      remote_fields: z.lazy(() =>
+        PostAtsApplicationsApplicationIdAttachmentsRequestBodyRemoteFields$outboundSchema
+      ).optional(),
+    })
+  );
 
 export function postAtsApplicationsApplicationIdAttachmentsRequestBodyToJSON(
   postAtsApplicationsApplicationIdAttachmentsRequestBody:
