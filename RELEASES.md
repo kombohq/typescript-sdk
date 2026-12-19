@@ -339,3 +339,13 @@ Based on:
 - [typescript v1.3.9] .
 ### Releases
 - [NPM v1.3.9] https://www.npmjs.com/package/@kombo-api/sdk/v/1.3.9 - .
+
+## 2026-12-19 00:04:22
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.3.10] .
+### Releases
+- [NPM v1.3.10] https://www.npmjs.com/package/@kombo-api/sdk/v/1.3.10 - .
