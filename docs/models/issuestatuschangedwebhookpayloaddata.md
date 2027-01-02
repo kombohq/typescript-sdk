@@ -13,8 +13,8 @@ let value: IssueStatusChangedWebhookPayloadData = {
     title: "<value>",
     status: "OPEN",
     markdown_message: "<value>",
-    first_observed_at: new Date("2026-06-26T05:59:49.538Z"),
-    resolved_at: new Date("2025-01-18T22:54:27.833Z"),
+    first_observed_at: new Date("2027-06-26T10:07:49.110Z"),
+    resolved_at: new Date("2026-01-19T14:29:59.888Z"),
   },
   integration: {
     id: "<id>",

@@ -12,8 +12,8 @@ let value: GetHrisTimeOffBalancesPositiveResponseResult = {
   type_id: "<id>",
   balance: 3895.13,
   balance_unit: "DAYS",
-  changed_at: new Date("2026-12-20T11:56:19.816Z"),
-  remote_deleted_at: new Date("2026-01-22T22:17:16.637Z"),
+  changed_at: new Date("2027-12-20T12:11:26.586Z"),
+  remote_deleted_at: new Date("2027-01-23T05:48:01.677Z"),
   used: 47.34,
   used_unit: "HOURS",
   type: {

@@ -8,8 +8,8 @@ import { PostHrisAbsencesRequestBody } from "@kombo-api/sdk/models";
 let value: PostHrisAbsencesRequestBody = {
   employee_id: "<id>",
   absence_type_id: "<id>",
-  start_date: new Date("2024-08-27T13:20:22.412Z"),
-  end_date: new Date("2025-11-29T18:44:41.543Z"),
+  start_date: new Date("2025-08-28T08:05:37.720Z"),
+  end_date: new Date("2026-11-30T03:26:35.155Z"),
   employee_note: "<value>",
 };
 ```

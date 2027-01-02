@@ -9,11 +9,11 @@ import { RFCDate } from "@kombo-api/sdk/types";
 let value: GetHrisPayRunsPositiveResponseResult = {
   id: "<id>",
   remote_id: "<id>",
-  start_date: new RFCDate("2024-01-17"),
-  end_date: new RFCDate("2024-07-09"),
+  start_date: new RFCDate("2025-01-17"),
+  end_date: new RFCDate("2025-07-10"),
   legal_entity_id: "<id>",
-  changed_at: new Date("2024-07-31T10:03:15.999Z"),
-  remote_deleted_at: new Date("2025-03-08T09:52:00.210Z"),
+  changed_at: new Date("2025-08-01T05:24:10.565Z"),
+  remote_deleted_at: new Date("2026-03-09T00:23:52.327Z"),
   totals: {
     gross_pay: {
       currency: "USD",

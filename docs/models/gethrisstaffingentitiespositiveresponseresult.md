@@ -21,10 +21,10 @@ let value: GetHrisStaffingEntitiesPositiveResponseResult = {
   number_of_openings: 8325.25,
   parent_id: "<id>",
   remote_url: "https://next-guard.name/",
-  remote_created_at: new Date("2024-09-11T06:28:49.481Z"),
+  remote_created_at: new Date("2025-09-12T00:54:44.837Z"),
   remote_updated_at: null,
-  changed_at: new Date("2024-05-02T21:43:08.528Z"),
-  remote_deleted_at: new Date("2025-03-15T23:56:56.682Z"),
+  changed_at: new Date("2025-05-03T19:01:39.670Z"),
+  remote_deleted_at: new Date("2026-03-16T14:18:50.718Z"),
   custom_fields: {},
   locations: [
     {

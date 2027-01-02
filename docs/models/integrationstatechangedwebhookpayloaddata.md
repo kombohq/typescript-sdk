@@ -17,7 +17,7 @@ let value: IntegrationStateChangedWebhookPayloadData = {
   qa_status: "PASSED",
   setup_status: "INCOMPLETE",
   state: "INACTIVE",
-  updated_at: new Date("2025-10-12T14:45:13.654Z"),
+  updated_at: new Date("2026-10-13T00:30:24.317Z"),
 };
 ```
 

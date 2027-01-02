@@ -13,15 +13,18 @@ import { hrisGetEmployeeForm } from "../funcs/hrisGetEmployeeForm.js";
 import { hrisGetEmployees } from "../funcs/hrisGetEmployees.js";
 import { hrisGetEmployments } from "../funcs/hrisGetEmployments.js";
 import { hrisGetGroups } from "../funcs/hrisGetGroups.js";
+import { hrisGetHrisEmployeesEmployeeIdFormRehire } from "../funcs/hrisGetHrisEmployeesEmployeeIdFormRehire.js";
 import { hrisGetHrisPayRuns } from "../funcs/hrisGetHrisPayRuns.js";
 import { hrisGetHrisPayslips } from "../funcs/hrisGetHrisPayslips.js";
 import { hrisGetLegalEntities } from "../funcs/hrisGetLegalEntities.js";
 import { hrisGetLocations } from "../funcs/hrisGetLocations.js";
+import { hrisGetPayrollAssignments } from "../funcs/hrisGetPayrollAssignments.js";
 import { hrisGetPerformanceReviewCycles } from "../funcs/hrisGetPerformanceReviewCycles.js";
 import { hrisGetPerformanceReviews } from "../funcs/hrisGetPerformanceReviews.js";
 import { hrisGetStaffingEntities } from "../funcs/hrisGetStaffingEntities.js";
 import { hrisGetTimeOffBalances } from "../funcs/hrisGetTimeOffBalances.js";
 import { hrisGetTimesheets } from "../funcs/hrisGetTimesheets.js";
+import { hrisPostHrisEmployeesEmployeeIdFormRehire } from "../funcs/hrisPostHrisEmployeesEmployeeIdFormRehire.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -223,6 +226,83 @@ export class Hris extends ClientSDK {
   }
 
   /**
+   * Get rehire form
+   *
+   * @remarks
+   * Get the form for rehiring a former employee. Display the returned fields in your app, then submit the values to [Rehire employee](/hris/v1/post-employees-employee-id-form-rehire).
+   *
+   * See [Rehire Employee](/hris/features/rehire-employee) for the workflow.
+   *
+   * ### Example Form
+   * ```json
+   * {
+   *   "properties": {
+   *     "startDate": {
+   *       "type": "date",
+   *       "label": "Start Date",
+   *       "required": true,
+   *       "description": "The first day of the new job",
+   *       "unified_key": "start_date"
+   *     },
+   *     "jobTitle": {
+   *       "type": "text",
+   *       "label": "Job Title",
+   *       "required": false,
+   *       "description": "The job title of the new job",
+   *       "unified_key": "job_title",
+   *       "min_length": null,
+   *       "max_length": null,
+   *       "reg_exp": null
+   *     }
+   *   }
+   * }
+   * ```
+   */
+  async getHrisEmployeesEmployeeIdFormRehire(
+    request: operations.GetHrisEmployeesEmployeeIdFormRehireRequest,
+    options?: RequestOptions,
+  ): Promise<models.GetHrisEmployeesEmployeeIdFormRehirePositiveResponse> {
+    return unwrapAsync(hrisGetHrisEmployeesEmployeeIdFormRehire(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Rehire employee
+   *
+   * @remarks
+   * Rehire a former employee using values from the rehire form.
+   *
+   * <Note>
+   *   This endpoint requires the permission **Create and manage employees** to be enabled in [your scope config](/scopes).
+   * </Note>
+   *
+   * ### Example Request Body
+   *
+   * ```json
+   * {
+   *   "staffing_entity_id": "4wPdBNLfMYBeXjNiQ5zKbStR",
+   *   "properties": {
+   *     "startDate": "2026-11-01",
+   *     "jobTitle": "Lifeguard"
+   *   }
+   * }
+   * ```
+   */
+  async postHrisEmployeesEmployeeIdFormRehire(
+    request: operations.PostHrisEmployeesEmployeeIdFormRehireRequest,
+    options?: RequestOptions,
+  ): Promise<models.PostHrisEmployeesEmployeeIdFormRehirePositiveResponse> {
+    return unwrapAsync(hrisPostHrisEmployeesEmployeeIdFormRehire(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get employee document categories
    *
    * @remarks
@@ -282,6 +362,34 @@ export class Hris extends ClientSDK {
     PageIterator<operations.GetHrisEmploymentsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(hrisGetEmployments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Payroll Assignments
+   *
+   * @remarks
+   * Retrieve all payroll assignments (contracts) from the payroll system.
+   *
+   * Each record is one contract an employee is paid for separately by a legal entity. Each contract is its own record, whether it runs in parallel or follows another, at the same or another legal entity. Some systems start a new contract for a salary or job change, which then gets a new record and ID. Use the `id` as the `payroll_assignment_id` when you write deductions. Filter by `employee_ids` or `legal_entity_ids` to narrow the results.
+   *
+   * This is a different model from [Get employments](/hris/v1/get-employments): the IDs don’t match and can’t be used in place of each other.
+   *
+   * Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
+   */
+  async getPayrollAssignments(
+    request?: operations.GetHrisPayrollAssignmentsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetHrisPayrollAssignmentsResponse,
+      { cursor: string }
+    >
+  > {
+    return unwrapResultIterator(hrisGetPayrollAssignments(
       this,
       request,
       options,
