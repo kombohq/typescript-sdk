@@ -13,9 +13,9 @@ let value: GetAtsScorecardsPositiveResponseResult = {
   interview_id: "<id>",
   author_id: "<id>",
   remote_created_at: null,
-  remote_updated_at: new Date("2026-01-28T03:48:41.113Z"),
-  changed_at: new Date("2024-08-24T15:01:11.622Z"),
-  remote_deleted_at: new Date("2025-05-17T04:54:20.824Z"),
+  remote_updated_at: new Date("2027-01-28T11:12:33.849Z"),
+  changed_at: new Date("2025-08-25T09:50:17.907Z"),
+  remote_deleted_at: new Date("2026-05-17T17:54:30.988Z"),
   author: {
     id: "26vafvWSRmbhNcxJYqjCzuJg",
     remote_id: "32",

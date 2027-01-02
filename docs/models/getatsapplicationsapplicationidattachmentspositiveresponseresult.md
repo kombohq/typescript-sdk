@@ -13,7 +13,7 @@ let value: GetAtsApplicationsApplicationIdAttachmentsPositiveResponseResult = {
   file_name: "example.file",
   content_type: "<value>",
   remote_created_at: null,
-  remote_updated_at: new Date("2026-11-12T08:02:01.545Z"),
+  remote_updated_at: new Date("2027-11-12T09:07:16.762Z"),
 };
 ```
 

@@ -22,7 +22,7 @@ let value: WebhookIntegrationStateChangedWebhookPayloadRequest = {
       qa_status: "FAILED",
       setup_status: "INCOMPLETE",
       state: "INACTIVE",
-      updated_at: new Date("2024-03-19T23:41:13.372Z"),
+      updated_at: new Date("2025-03-20T21:57:26.662Z"),
     },
   },
 };

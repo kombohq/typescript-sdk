@@ -7,7 +7,7 @@ import { PostAtsJobsJobIdApplicationsRequestBodyScreeningQuestionAnswer } from "
 
 let value: PostAtsJobsJobIdApplicationsRequestBodyScreeningQuestionAnswer = {
   question_id: "<id>",
-  answer: "2024-12-18T07:42:19.763Z",
+  answer: "2025-12-18T23:59:25.548Z",
 };
 ```
 

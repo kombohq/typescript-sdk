@@ -30,6 +30,7 @@
 * [getNotes](#getnotes) - Get notes
 * [getAtsScorecards](#getatsscorecards) - Get scorecards
 * [getAtsAttachments](#getatsattachments) - Get attachments
+* [getAtsPools](#getatspools) - Get candidate pools
 * [importTrackedApplication](#importtrackedapplication) - Import tracked application
 
 ## getApplications
@@ -42,6 +43,8 @@ Visit our in-depth guides to learn more about:
 - 🚦 [Hiring signals](/ats/features/implementation-guide/tracking-created-applications#hiring-signals)
 - 📈 [Application stage changes](/ats/features/implementation-guide/tracking-created-applications#application-stage-changes)
 - ❓ [ATS-specific limitations](/ats/features/implementation-guide/tracking-created-applications#ats-specific-limitations)
+
+<Tip>For integrations with [candidate package syncs](/ats/guides/candidate-package-syncs), we recommend fetching changes through [Get candidates](/ats/v1/get-candidates) with `updated_after` instead. That request reads a dedicated change index, so it stays fast even on large instances. Get candidates returns only part of each application, so stay on this endpoint if you need the rest, such as interviews, offers, screening question answers or custom fields.</Tip>
 
 Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
 
@@ -1345,6 +1348,8 @@ run();
 
 Retrieve all candidates.
 
+<Tip>For integrations with [candidate package syncs](/ats/guides/candidate-package-syncs), we recommend fetching changes through this endpoint with `updated_after` rather than through [Get applications](/ats/v1/get-applications). With no other filters, that request reads a dedicated change index, so it stays fast even on large instances.</Tip>
+
 Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
 
 ### Example Usage
@@ -1932,7 +1937,8 @@ Uploads an attachment file for the specified candidate.
     "data": "SGkgdGhlcmUsIEtvbWJvIGlzIGN1cnJlbnRseSBoaXJpbmcgZW5naW5lZXJzIHRoYXQgbG92ZSB0byB3b3JrIG9uIGRldmVsb3BlciBwcm9kdWN0cy4=",
     "type": "CV",
     "content_type": "text/plain"
-  }
+  },
+  "remote_fields": {}
 }
 ```
 
@@ -4120,6 +4126,86 @@ run();
 ### Response
 
 **Promise\<[operations.GetAtsAttachmentsResponse](../../models/operations/getatsattachmentsresponse.md)\>**
+
+### Errors
+
+| Error Type               | Status Code              | Content Type             |
+| ------------------------ | ------------------------ | ------------------------ |
+| errors.KomboAtsError     | default                  | application/json         |
+| errors.KomboDefaultError | 4XX, 5XX                 | \*/\*                    |
+
+## getAtsPools
+
+Retrieve all candidate pools.
+
+Get all candidate pools available in the system.
+
+Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="GetAtsPools" method="get" path="/ats/pools" example="example1" -->
+```typescript
+import { Kombo } from "@kombo-api/sdk";
+
+const kombo = new Kombo({
+  integration_id: "workday:HWUTwvyx2wLoSUHphiWVrp28",
+  api_key: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await kombo.ats.getAtsPools({});
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { KomboCore } from "@kombo-api/sdk/core.js";
+import { atsGetAtsPools } from "@kombo-api/sdk/funcs/atsGetAtsPools.js";
+
+// Use `KomboCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const kombo = new KomboCore({
+  integration_id: "workday:HWUTwvyx2wLoSUHphiWVrp28",
+  api_key: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await atsGetAtsPools(kombo, {});
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("atsGetAtsPools failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetAtsPoolsRequest](../../models/operations/getatspoolsrequest.md)                                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetAtsPoolsResponse](../../models/operations/getatspoolsresponse.md)\>**
 
 ### Errors
 

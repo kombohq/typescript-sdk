@@ -45,6 +45,8 @@ import {
  * - 📈 [Application stage changes](/ats/features/implementation-guide/tracking-created-applications#application-stage-changes)
  * - ❓ [ATS-specific limitations](/ats/features/implementation-guide/tracking-created-applications#ats-specific-limitations)
  *
+ * <Tip>For integrations with [candidate package syncs](/ats/guides/candidate-package-syncs), we recommend fetching changes through [Get candidates](/ats/v1/get-candidates) with `updated_after` instead. That request reads a dedicated change index, so it stays fast even on large instances. Get candidates returns only part of each application, so stay on this endpoint if you need the rest, such as interviews, offers, screening question answers or custom fields.</Tip>
+ *
  * Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
  */
 export function atsGetApplications(

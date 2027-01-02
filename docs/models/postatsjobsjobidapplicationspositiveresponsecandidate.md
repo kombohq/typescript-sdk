@@ -20,10 +20,10 @@ let value: PostAtsJobsJobIdApplicationsPositiveResponseCandidate = {
     "key2": "<value>",
   },
   remote_url: "https://sniveling-blowgun.info",
-  remote_created_at: new Date("2026-07-01T23:05:19.420Z"),
-  remote_updated_at: new Date("2025-06-07T03:25:43.384Z"),
-  changed_at: new Date("2024-05-19T20:10:26.401Z"),
-  remote_deleted_at: new Date("2025-02-07T14:47:09.658Z"),
+  remote_created_at: new Date("2027-07-02T03:05:48.690Z"),
+  remote_updated_at: new Date("2026-06-07T15:58:22.925Z"),
+  changed_at: new Date("2025-05-20T17:06:42.472Z"),
+  remote_deleted_at: new Date("2026-02-08T05:56:51.747Z"),
   tags: [
     {
       id: "26vafvWSRmbhNcxJYqjCzuJg",

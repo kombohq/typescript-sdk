@@ -9,17 +9,17 @@ let value: GetAtsOffersPositiveResponseResult = {
   id: "<id>",
   remote_id: "<id>",
   status: null,
-  employment_start_date: new Date("2026-01-18T05:59:18.207Z"),
+  employment_start_date: new Date("2027-01-18T13:36:12.114Z"),
   application_id: "<id>",
   custom_fields: {
     "key": "<value>",
     "key1": "<value>",
     "key2": "<value>",
   },
-  changed_at: new Date("2025-04-17T17:20:26.425Z"),
-  remote_deleted_at: new Date("2024-05-27T16:08:19.897Z"),
-  remote_created_at: new Date("2025-12-18T09:53:02.474Z"),
-  remote_updated_at: new Date("2026-02-12T12:40:39.416Z"),
+  changed_at: new Date("2026-04-18T06:59:20.707Z"),
+  remote_deleted_at: new Date("2025-05-28T12:54:18.565Z"),
+  remote_created_at: new Date("2026-12-18T18:10:27.380Z"),
+  remote_updated_at: new Date("2027-02-12T19:44:20.548Z"),
   application: null,
 };
 ```

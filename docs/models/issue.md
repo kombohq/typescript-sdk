@@ -11,8 +11,8 @@ let value: Issue = {
   title: "<value>",
   status: "OPEN",
   markdown_message: "<value>",
-  first_observed_at: new Date("2024-09-10T18:29:28.485Z"),
-  resolved_at: new Date("2026-10-22T12:50:08.364Z"),
+  first_observed_at: new Date("2025-09-11T12:56:03.222Z"),
+  resolved_at: new Date("2027-10-22T14:22:43.284Z"),
 };
 ```
 

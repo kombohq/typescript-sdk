@@ -1,9 +1,9 @@
-speakeasyVersion: 1.808.0
+speakeasyVersion: 1.814.8
 sources:
     kombo-prepared-spec:
         sourceNamespace: kombo-api
-        sourceRevisionDigest: sha256:d76da3b46f2c876973442458b46ae62d2f773b657c03e53a69a617e746492ebd
-        sourceBlobDigest: sha256:6a76d404a9f1e71b6016c08d9d4b4483f092e643669ad8eec250332450d0bcfb
+        sourceRevisionDigest: sha256:ad642c0e1f4e95434777383ca0e32cd6289227914fadd1c049f5c0cfdd5f4ad1
+        sourceBlobDigest: sha256:51830d420f96a2e4f513edff973b84e7feea658de593d5b28273b5adeba28867
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     kombo-typescript:
         source: kombo-prepared-spec
         sourceNamespace: kombo-api
-        sourceRevisionDigest: sha256:d76da3b46f2c876973442458b46ae62d2f773b657c03e53a69a617e746492ebd
-        sourceBlobDigest: sha256:6a76d404a9f1e71b6016c08d9d4b4483f092e643669ad8eec250332450d0bcfb
+        sourceRevisionDigest: sha256:ad642c0e1f4e95434777383ca0e32cd6289227914fadd1c049f5c0cfdd5f4ad1
+        sourceBlobDigest: sha256:51830d420f96a2e4f513edff973b84e7feea658de593d5b28273b5adeba28867
         codeSamplesNamespace: kombo-api-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:fd6785846c86cace69a5bcc57f3f7b6ff58b8547e28e2a30573a76fbf08f10c6
+        codeSamplesRevisionDigest: sha256:7ea4dbb2182a60f7a58b31e8bb53fb6c0d529cd593549f8aca420ea52a8889e4
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

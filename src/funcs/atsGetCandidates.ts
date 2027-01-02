@@ -38,6 +38,8 @@ import {
  * @remarks
  * Retrieve all candidates.
  *
+ * <Tip>For integrations with [candidate package syncs](/ats/guides/candidate-package-syncs), we recommend fetching changes through this endpoint with `updated_after` rather than through [Get applications](/ats/v1/get-applications). With no other filters, that request reads a dedicated change index, so it stays fast even on large instances.</Tip>
+ *
  * Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
  */
 export function atsGetCandidates(

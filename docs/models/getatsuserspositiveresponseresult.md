@@ -11,8 +11,8 @@ let value: GetAtsUsersPositiveResponseResult = {
   first_name: "Jacky",
   last_name: "Goldner",
   status: "ACTIVE",
-  changed_at: new Date("2026-01-01T19:08:47.379Z"),
-  remote_deleted_at: new Date("2024-03-14T21:49:26.861Z"),
+  changed_at: new Date("2027-01-02T03:07:18.212Z"),
+  remote_deleted_at: new Date("2025-03-15T20:12:20.431Z"),
   system_roles: [
     {
       remote_id: "1",

@@ -17,7 +17,7 @@ let value: IntegrationDeletedWebhookPayload = {
       creator_email: "Chanel.Bechtelar40@gmail.com",
       origin_id: "<id>",
     },
-    deleted_at: new Date("2026-12-23T03:35:56.048Z"),
+    deleted_at: new Date("2027-12-23T03:47:33.716Z"),
   },
 };
 ```
